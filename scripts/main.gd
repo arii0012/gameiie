@@ -193,8 +193,8 @@ func _draw_city() -> void:
 	if atmospheric_particles:
 		for i in range(mini(stars.size(), star_limit)):
 			var p: Vector2 = stars[i]
-		var twinkle := 0.25 + 0.25 * sin(elapsed * 1.4 + i)
-		draw_circle(p, 1.0 + fmod(float(i), 2.0), Color(0.45, 0.72, 0.92, twinkle))
+			var twinkle := 0.25 + 0.25 * sin(elapsed * 1.4 + i)
+			draw_circle(p, 1.0 + fmod(float(i), 2.0), Color(0.45, 0.72, 0.92, twinkle))
 	for i in range(buildings.size()):
 		var b := buildings[i]
 		draw_rect(b.grow(5.0), Color(0.02, 0.05, 0.10, 0.7))
