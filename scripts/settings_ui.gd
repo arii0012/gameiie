@@ -3,6 +3,7 @@ extends CanvasLayer
 const SAVE_PATH := "user://afterlight_settings.cfg"
 const ACCENT := Color("#53e2d2")
 const ICON_SCRIPT = preload("res://scripts/vector_icon.gd")
+const LOC = preload("res://scripts/localization.gd")
 var config := ConfigFile.new()
 var panel: Panel
 var root_control: Control
@@ -44,6 +45,9 @@ func _load_settings() -> void:
 		config.set_value("interface", "hud_scale", 1.0)
 		config.set_value("controls", "handedness", "Left")
 		_save_settings()
+	if not config.has_section_key("interface", "language"):
+		config.set_value("interface", "language", "ru")
+		_save_settings()
 
 func _save_settings() -> void:
 	config.save(SAVE_PATH)
@@ -57,6 +61,7 @@ func _ensure_audio_buses() -> void:
 			AudioServer.set_bus_send(idx, "Master")
 
 func _apply_all() -> void:
+	LOC.set_language(str(config.get_value("interface", "language", "ru")))
 	var fps := int(config.get_value("display", "fps", 60))
 	Engine.max_fps = fps
 	var quality := str(config.get_value("display", "quality", "Balanced"))
@@ -118,7 +123,7 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	outer.add_child(header)
 	var heading := Label.new()
-	heading.text = "SYSTEM SETTINGS"
+	heading.text = LOC.t("SYSTEM SETTINGS")
 	heading.add_theme_font_size_override("font_size", 22)
 	heading.add_theme_color_override("font_color", Color("#c7fff8"))
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -140,7 +145,7 @@ func _build() -> void:
 	content.add_child(nav)
 	for page in ["AUDIO", "DISPLAY", "INTERFACE", "CONTROLS"]:
 		var b := Button.new()
-		b.text = page
+		b.text = LOC.t(page)
 		b.custom_minimum_size.y = 46
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_style_button(b, page == active_page)
@@ -162,7 +167,7 @@ func _build() -> void:
 	_apply_all()
 
 	var footer := Label.new()
-	footer.text = "Changes save automatically  •  AFTERLIGHT DEVICE PROFILE"
+	footer.text = LOC.t("Changes save automatically  •  AFTERLIGHT DEVICE PROFILE")
 	footer.add_theme_color_override("font_color", Color("#648f9a"))
 	outer.add_child(footer)
 
@@ -188,6 +193,7 @@ func _show_page(page: String) -> void:
 			particles_toggle = _add_toggle("Atmospheric particles", "display", "particles")
 		"INTERFACE":
 			_add_heading("HUD & READABILITY")
+			_add_language_option()
 			hud_scale_slider = _add_slider("Interface scale", "interface", "hud_scale", 0.8, 1.3, 0.05)
 			_add_note("HUD scale is saved here. Individual panels can opt into this scale as their layouts are connected.")
 			_add_note("Recommended touch target: 48 dp or larger.")
@@ -204,9 +210,32 @@ func _show_page(page: String) -> void:
 			for action in ["ui_up", "ui_down", "ui_left", "ui_right"]:
 				_add_note(action.replace("ui_", "").capitalize() + ": " + _get_action_key(action))
 
+func _add_language_option() -> void:
+	var row := HBoxContainer.new()
+	page_body.add_child(row)
+	var title := Label.new()
+	title.text = LOC.t("Language")
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.add_theme_color_override("font_color", Color("#c4e7e8"))
+	row.add_child(title)
+	var option := OptionButton.new()
+	option.custom_minimum_size = Vector2(160, 42)
+	var labels := ["Русский", "English", "中文", "Сиксевен", "Мелстройский"]
+	var ids := ["ru", "en", "zh", "sixseven", "melstroy"]
+	for label in labels:
+		option.add_item(label)
+	option.select(maxi(0, ids.find(str(config.get_value("interface", "language", "ru")))))
+	option.item_selected.connect(func(index: int):
+		config.set_value("interface", "language", ids[index])
+		_save_settings()
+		_apply_all()
+		_show_page(active_page)
+	)
+	row.add_child(option)
+
 func _add_heading(value: String) -> void:
 	var label := Label.new()
-	label.text = value
+	label.text = LOC.t(value)
 	label.add_theme_font_size_override("font_size", 16)
 	label.add_theme_color_override("font_color", ACCENT)
 	page_body.add_child(label)
@@ -224,7 +253,7 @@ func _add_slider(caption: String, section: String, key: String, low: float, high
 	var top := HBoxContainer.new()
 	row.add_child(top)
 	var title := Label.new()
-	title.text = caption
+	title.text = LOC.t(caption)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_color_override("font_color", Color("#c4e7e8"))
 	top.add_child(title)
