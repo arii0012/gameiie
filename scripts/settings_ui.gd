@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Persistent mobile settings for audio, display, controls and HUD.
 const SAVE_PATH := "user://afterlight_settings.cfg"
 const ACCENT := Color("#53e2d2")
+const ICON_SCRIPT = preload("res://scripts/vector_icon.gd")
 var config := ConfigFile.new()
 var panel: Panel
 var root_control: Control
@@ -87,13 +88,14 @@ func _build() -> void:
 	add_child(root_control)
 
 	var open_button := Button.new()
-	open_button.text = "⚙"
+	open_button.text = ""
 	open_button.tooltip_text = "Settings"
 	open_button.position = Vector2(-66, 14)
 	open_button.anchor_left = 1.0
 	open_button.anchor_right = 1.0
 	open_button.size = Vector2(50, 46)
 	_style_button(open_button, true)
+	_add_icon(open_button, "settings", Vector2(13, 11), Vector2(24, 24))
 	open_button.pressed.connect(_toggle)
 	root_control.add_child(open_button)
 
@@ -122,9 +124,10 @@ func _build() -> void:
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(heading)
 	var close := Button.new()
-	close.text = "✕"
+	close.text = ""
 	close.custom_minimum_size = Vector2(48, 42)
 	_style_button(close, false)
+	_add_icon(close, "close", Vector2(12, 9), Vector2(24, 24))
 	close.pressed.connect(_toggle)
 	header.add_child(close)
 
@@ -141,6 +144,8 @@ func _build() -> void:
 		b.custom_minimum_size.y = 46
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_style_button(b, page == active_page)
+		var page_icon := {"AUDIO":"audio", "DISPLAY":"display", "INTERFACE":"interface", "CONTROLS":"controls"}[page]
+		_add_icon(b, page_icon, Vector2(10, 11), Vector2(24, 24))
 		b.pressed.connect(_show_page.bind(page))
 		nav.add_child(b)
 		page_buttons[page] = b
@@ -341,3 +346,11 @@ func _panel_style() -> StyleBoxFlat:
 	s.content_margin_top = 12
 	s.content_margin_bottom = 12
 	return s
+
+func _add_icon(parent: Control, name: String, at: Vector2, dimensions: Vector2) -> void:
+	var icon := Control.new()
+	icon.set_script(ICON_SCRIPT)
+	icon.set("icon_name", name)
+	icon.position = at
+	icon.size = dimensions
+	parent.add_child(icon)
