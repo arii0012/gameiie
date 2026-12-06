@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "materials": [
+    {"id":"scrap_alloy","name":"Scrap Alloy","category":"Frame","description":"Recovered structural metal."},
+    {"id":"conductive_fiber","name":"Conductive Fiber","category":"Electronics","description":"Flexible signal-routing filament."},
+    {"id":"biogel","name":"BioGel","category":"Medical","description":"A stable synthetic tissue compound."},
+    {"id":"signal_glass","name":"Signal Glass","category":"Neural","description":"Resonant glass used in neural devices."},
+    {"id":"flux_cell","name":"Flux Cell","category":"Power","description":"Compact high-density power source."},
+    {"id":"quantum_lattice","name":"Quantum Lattice","category":"Advanced","description":"Rare substrate for endgame technology."}
+  ],
+  "recipes": [
+    {"id":"field_patch","name":"Field Patch","station":"portable","rarity":"Common","time_seconds":3,"inputs":{"biogel":2,"conductive_fiber":1},"output":{"item":"field_patch","count":1},"description":"Restores a small amount of health."},
+    {"id":"reinforced_plate","name":"Reinforced Armor Plate","station":"workbench","rarity":"Common","time_seconds":5,"inputs":{"scrap_alloy":4,"conductive_fiber":2},"output":{"item":"reinforced_plate","count":1},"description":"A basic torso armor upgrade."},
+    {"id":"pulse_cell","name":"Pulse Cell","station":"workbench","rarity":"Uncommon","time_seconds":8,"inputs":{"flux_cell":1,"conductive_fiber":3,"signal_glass":1},"output":{"item":"pulse_cell","count":1},"description":"Powers energy weapon modules."},
+    {"id":"ghost_link","name":"Ghost Link Implant","station":"neural_bench","rarity":"Rare","time_seconds":14,"inputs":{"signal_glass":3,"conductive_fiber":4,"flux_cell":1},"output":{"item":"ghost_link","count":1},"description":"Improves hacking throughput and scan range."},
+    {"id":"lattice_core","name":"Lattice Core","station":"neural_bench","rarity":"Legendary","time_seconds":30,"inputs":{"quantum_lattice":2,"signal_glass":5,"flux_cell":4},"output":{"item":"lattice_core","count":1},"description":"An endgame component for advanced Echo Core upgrades."}
+  ]
+}

@@ -1,0 +1,137 @@
+name: Godot Android Build
+
+on:
+  push:
+    branches: [main, feature/afterlight-mobile-prototype]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: afterlight-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+          include-templates: true
+
+      - name: Install Godot Android export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          TEMPLATE_VERSION="4.3.stable"
+          TEMPLATE_URL="https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz"
+          TEMPLATE_ARCHIVE="$RUNNER_TEMP/godot-export-templates.tpz"
+          TEMPLATE_EXTRACT="$RUNNER_TEMP/godot-export-templates"
+          TEMPLATE_DEST="$HOME/.local/share/godot/export_templates/$TEMPLATE_VERSION"
+          mkdir -p "$TEMPLATE_EXTRACT" "$TEMPLATE_DEST"
+          curl --fail --location --retry 3 "$TEMPLATE_URL" --output "$TEMPLATE_ARCHIVE"
+          unzip -q "$TEMPLATE_ARCHIVE" -d "$TEMPLATE_EXTRACT"
+          DEBUG_TEMPLATE="$(find "$TEMPLATE_EXTRACT" -type f -name android_debug.apk -print -quit)"
+          RELEASE_TEMPLATE="$(find "$TEMPLATE_EXTRACT" -type f -name android_release.apk -print -quit)"
+          test -n "$DEBUG_TEMPLATE"
+          test -n "$RELEASE_TEMPLATE"
+          cp -a "$(dirname "$DEBUG_TEMPLATE")/." "$TEMPLATE_DEST/"
+          test -s "$TEMPLATE_DEST/android_debug.apk"
+          test -s "$TEMPLATE_DEST/android_release.apk"
+          echo "Installed Godot $TEMPLATE_VERSION Android export templates:"
+          ls -lh "$TEMPLATE_DEST/android_debug.apk" "$TEMPLATE_DEST/android_release.apk"
+
+      - name: Validate project import
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --editor --path . --quit 2>&1 | tee godot-import.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" godot-import.log; then
+            echo "GDScript validation failed; Android export will not run."
+            exit 1
+          fi
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0 cmake;3.10.2.4988404 ndk;23.2.8568313"
+
+      - name: Configure Godot Android export
+        run: |
+          mkdir -p "$HOME/.android" "$HOME/.config/godot" build
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Validate Android export configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$HOME/.config/godot/editor_settings-4.tres"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -d "$ANDROID_HOME/platforms"
+          test -d "$ANDROID_HOME/build-tools"
+          test -f "$HOME/.android/debug.keystore"
+          test -s "$HOME/.local/share/godot/export_templates/4.3.stable/android_debug.apk"
+          test -s "$HOME/.local/share/godot/export_templates/4.3.stable/android_release.apk"
+          grep -F 'export/android/android_sdk_path' "$HOME/.config/godot/editor_settings-4.tres"
+          grep -F 'export/android/java_sdk_path' "$HOME/.config/godot/editor_settings-4.tres"
+          "$ANDROID_HOME/platform-tools/adb" start-server
+          "$ANDROID_HOME/platform-tools/adb" version
+          godot --headless --verbose --editor --path . --quit 2>&1 | tee godot-android-preflight.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR: Cannot export project" godot-android-preflight.log; then
+            echo "Godot reported project or export configuration errors."
+            exit 1
+          fi
+
+      - name: Export Android APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          "$ANDROID_HOME/platform-tools/adb" start-server
+          godot --headless --verbose --path . --export-debug "Android" build/AFTERLIGHT-Android.apk
+          test -s build/AFTERLIGHT-Android.apk
+          file build/AFTERLIGHT-Android.apk
+          ls -lh build/AFTERLIGHT-Android.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AFTERLIGHT-Android
+          path: build/AFTERLIGHT-Android.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: build/AFTERLIGHT-Android.apk
