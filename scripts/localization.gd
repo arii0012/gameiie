@@ -56,7 +56,7 @@ static func _melstroy(value: String) -> String:
 		"VALUE: 240 CR": "ЦЕНА: 240 КР",
 		"STACK: 01": "КОЛИЧЕСТВО: 01"
 	}
-	value = str(terms.get(value, value))
+	value = str(terms.get(value.to_upper(), value))
 	# Apply the meme spelling rules to Russian words while preserving spacing,
 	# punctuation and line breaks.
 	var nouns := [
