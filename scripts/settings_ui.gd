@@ -275,10 +275,10 @@ func _add_slider(caption: String, section: String, key: String, low: float, high
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slider.custom_minimum_size.y = 28
 	slider.value = float(config.get_value(section, key, 1.0))
-	value_label.text = str(roundf(slider.value * 100.0)) + "%"
+	value_label.text = LOC.t(str(roundf(slider.value * 100.0)) + "%")
 	slider.value_changed.connect(func(value: float):
 		config.set_value(section, key, value)
-		value_label.text = str(roundf(value * 100.0)) + "%"
+		value_label.text = LOC.t(str(roundf(value * 100.0)) + "%")
 		_save_settings()
 		_apply_all()
 	)
