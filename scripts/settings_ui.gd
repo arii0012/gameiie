@@ -10,6 +10,8 @@ var root_control: Control
 var settings_open := false
 var active_page := "AUDIO"
 var page_body: VBoxContainer
+var heading_label: Label
+var footer_label: Label
 var page_buttons: Dictionary = {}
 var master_slider: HSlider
 var music_slider: HSlider
@@ -124,6 +126,7 @@ func _build() -> void:
 	outer.add_child(header)
 	var heading := Label.new()
 	heading.text = LOC.t("SYSTEM SETTINGS")
+	heading_label = heading
 	heading.add_theme_font_size_override("font_size", 22)
 	heading.add_theme_color_override("font_color", Color("#c7fff8"))
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -168,6 +171,7 @@ func _build() -> void:
 
 	var footer := Label.new()
 	footer.text = LOC.t("Changes save automatically  •  AFTERLIGHT DEVICE PROFILE")
+	footer_label = footer
 	footer.add_theme_color_override("font_color", Color("#648f9a"))
 	outer.add_child(footer)
 
@@ -229,6 +233,10 @@ func _add_language_option() -> void:
 		config.set_value("interface", "language", ids[index])
 		_save_settings()
 		_apply_all()
+		heading_label.text = LOC.t("SYSTEM SETTINGS")
+		footer_label.text = LOC.t("Changes save automatically  •  AFTERLIGHT DEVICE PROFILE")
+		for page in page_buttons:
+			page_buttons[page].text = LOC.t(page)
 		_show_page(active_page)
 	)
 	row.add_child(option)
