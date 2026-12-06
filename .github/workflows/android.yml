@@ -69,8 +69,14 @@ jobs:
         run: |
           set -euo pipefail
           test -f "$HOME/.config/godot/editor_settings-4.tres"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -d "$ANDROID_HOME/platforms"
+          test -d "$ANDROID_HOME/build-tools"
+          test -f "$HOME/.android/debug.keystore"
           grep -F 'export/android/android_sdk_path' "$HOME/.config/godot/editor_settings-4.tres"
           grep -F 'export/android/java_sdk_path' "$HOME/.config/godot/editor_settings-4.tres"
+          "$ANDROID_HOME/platform-tools/adb" start-server
+          "$ANDROID_HOME/platform-tools/adb" version
           godot --headless --verbose --editor --path . --quit 2>&1 | tee godot-android-preflight.log
           if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR: Cannot export project" godot-android-preflight.log; then
             echo "Godot reported project or export configuration errors."
@@ -78,7 +84,18 @@ jobs:
           fi
 
       - name: Export Android APK
-        run: godot --headless --verbose --path . --export-debug "Android" build/AFTERLIGHT-Android.apk
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          "$ANDROID_HOME/platform-tools/adb" start-server
+          godot --headless --verbose --path . --export-debug "Android" build/AFTERLIGHT-Android.apk
+          test -s build/AFTERLIGHT-Android.apk
+          file build/AFTERLIGHT-Android.apk
+          ls -lh build/AFTERLIGHT-Android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
