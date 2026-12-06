@@ -23,6 +23,8 @@ var joystick_on_right := false
 var visual_quality := "Balanced"
 var atmospheric_particles := true
 var screen_shake_enabled := true
+var touch_button_scale := 1.0
+var touch_button_opacity := 0.8
 
 func _ready() -> void:
 	rng.randomize()
@@ -246,14 +248,16 @@ func _draw_controls() -> void:
 	var stick_x := 848.0 if joystick_on_right else 112.0
 	var dash_x := 112.0 if joystick_on_right else 850.0
 	var base := joystick_origin if joystick_active else Vector2(stick_x, 432)
-	draw_circle(base, JOYSTICK_RADIUS + 12, Color(0.25, 0.75, 0.78, 0.07))
-	draw_circle(base, JOYSTICK_RADIUS, Color(0.35, 0.72, 0.76, 0.10))
-	draw_arc(base, JOYSTICK_RADIUS, 0, TAU, 48, Color(0.55, 0.91, 0.9, 0.28), 1.5)
+	var radius := JOYSTICK_RADIUS * touch_button_scale
+	draw_circle(base, radius + 12.0 * touch_button_scale, Color(0.25, 0.75, 0.78, 0.07 * touch_button_opacity))
+	draw_circle(base, radius, Color(0.35, 0.72, 0.76, 0.10 * touch_button_opacity))
+	draw_arc(base, radius, 0, TAU, 48, Color(0.55, 0.91, 0.9, 0.28 * touch_button_opacity), 1.5)
 	var knob := joystick_pos if joystick_active else base
-	draw_circle(knob, 24, Color(0.55, 0.92, 0.88, 0.18))
-	draw_circle(knob, 8, Color("#9ffff2"))
+	draw_circle(knob, 24.0 * touch_button_scale, Color(0.55, 0.92, 0.88, 0.18 * touch_button_opacity))
+	draw_circle(knob, 8.0 * touch_button_scale, Color("#9ffff2"))
 	var dash_color := Color("#53e2d2") if dash_cooldown <= 0.0 else Color("#38515b")
-	draw_circle(Vector2(dash_x, 430), 42, Color(0.25, 0.8, 0.77, 0.10))
-	draw_arc(Vector2(dash_x, 430), 42, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - dash_cooldown / 1.15), 48, Color(0.6, 0.95, 0.9, 0.55), 3.0)
+	var dash_radius := 42.0 * touch_button_scale
+	draw_circle(Vector2(dash_x, 430), dash_radius, Color(0.25, 0.8, 0.77, 0.10 * touch_button_opacity))
+	draw_arc(Vector2(dash_x, 430), dash_radius, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - dash_cooldown / 1.15), 48, Color(0.6, 0.95, 0.9, 0.55 * touch_button_opacity), 3.0)
 	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 435), "DASH", HORIZONTAL_ALIGNMENT_CENTER, -1, 11, dash_color)
 	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 490), "PULSE", HORIZONTAL_ALIGNMENT_CENTER, -1, 8, Color("#7196a4"))
