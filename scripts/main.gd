@@ -242,7 +242,7 @@ func _draw_player() -> void:
 	draw_line(player + Vector2(0, -24), player + Vector2(0, -14), Color("#b5fff7"), 2.0)
 
 func _draw_hud() -> void:
-	draw_string(ThemeDB.fallback_font, Vector2(28, 29), "A F T E R L I G H T", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#c5f8f2"))
+	draw_string(ThemeDB.fallback_font, Vector2(28, 29), LOC.t("A F T E R L I G H T"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#c5f8f2"))
 	draw_string(ThemeDB.fallback_font, Vector2(28, 48), LOC.t("SECTOR 07  /  THE SILENT DISTRICT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#638b9e"))
 	draw_string(ThemeDB.fallback_font, Vector2(790, 29), LOC.t("SIGNAL FRAGMENTS"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#83aebc"))
 	draw_string(ThemeDB.fallback_font, Vector2(790, 49), "%02d / %02d" % [collected, TARGET_SHARDS], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#c5fff5"))
@@ -270,5 +270,5 @@ func _draw_controls() -> void:
 	var dash_radius := 42.0 * touch_button_scale
 	draw_circle(Vector2(dash_x, 430), dash_radius, Color(0.25, 0.8, 0.77, 0.10 * touch_button_opacity))
 	draw_arc(Vector2(dash_x, 430), dash_radius, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - dash_cooldown / 1.15), 48, Color(0.6, 0.95, 0.9, 0.55 * touch_button_opacity), 3.0)
-	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 435), "DASH", HORIZONTAL_ALIGNMENT_CENTER, -1, 11, dash_color)
-	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 490), "PULSE", HORIZONTAL_ALIGNMENT_CENTER, -1, 8, Color("#7196a4"))
+	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 435), LOC.t("DASH"), HORIZONTAL_ALIGNMENT_CENTER, -1, 11, dash_color)
+	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 490), LOC.t("PULSE"), HORIZONTAL_ALIGNMENT_CENTER, -1, 8, Color("#7196a4"))
