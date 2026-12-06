@@ -250,7 +250,7 @@ func _add_heading(value: String) -> void:
 
 func _add_note(value: String) -> void:
 	var label := Label.new()
-	label.text = value
+	label.text = LOC.t(value)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_color_override("font_color", Color("#8db2bb"))
 	page_body.add_child(label)
@@ -289,7 +289,7 @@ func _add_option(caption: String, options: Array, section: String, key: String) 
 	var row := HBoxContainer.new()
 	page_body.add_child(row)
 	var title := Label.new()
-	title.text = caption
+	title.text = LOC.t(caption)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_color_override("font_color", Color("#c4e7e8"))
 	row.add_child(title)
