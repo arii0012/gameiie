@@ -41,3 +41,21 @@ The project direction has expanded into a story-driven cyberpunk RPG. See [Campa
 - Initial deterministic crafting catalogue in `data/crafting_recipes.json`, including medical supplies, armor, power cells and neural implants.
 
 Open the inventory in the running prototype using the **INVENTORY** button. The crafting, shop and vendor tabs currently provide interface prototypes and design previews; full item transactions, recipe execution, save/load and campaign quest logic remain future implementation work.
+
+
+## Settings and Android CI
+
+The in-game gear button opens the settings panel. Preferences are stored in `user://afterlight_settings.cfg`.
+
+- **Audio:** Master, Music and SFX mixer buses with independent volume sliders.
+- **Display:** Battery Saver / Balanced / High / Ultra quality presets, 30 / 60 / 90 / 120 FPS or Unlimited, screen shake and atmospheric particle toggles.
+- **Interface:** adjustable HUD scale.
+- **Controls:** left- or right-handed movement stick placement, plus a readout of desktop test keys.
+
+The settings UI, inventory panel and item detail changes use short tweens. The city adds a moving scan sweep and a dash cooldown ring. Audio sliders create separate Music and SFX buses; actual playback content still needs to be added and routed to those buses.
+
+### Android build
+
+GitHub Actions runs a headless Godot project import, exports a debug Android APK and uploads it as an Actions artifact. Push a tag such as `v0.1.0` to publish a GitHub Release with the APK attached. The Android preset targets arm64-v8a and requires no signing secrets for a debug APK.
+
+The workflow has been added, but its first hosted run must pass before the APK or Release can be called verified.
