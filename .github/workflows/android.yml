@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: afterlight-android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-and-export:
     runs-on: ubuntu-latest
