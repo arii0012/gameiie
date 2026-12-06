@@ -35,6 +35,28 @@ jobs:
           use-dotnet: false
           include-templates: true
 
+      - name: Install Godot Android export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          TEMPLATE_VERSION="4.3.stable"
+          TEMPLATE_URL="https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz"
+          TEMPLATE_ARCHIVE="$RUNNER_TEMP/godot-export-templates.tpz"
+          TEMPLATE_EXTRACT="$RUNNER_TEMP/godot-export-templates"
+          TEMPLATE_DEST="$HOME/.local/share/godot/export_templates/$TEMPLATE_VERSION"
+          mkdir -p "$TEMPLATE_EXTRACT" "$TEMPLATE_DEST"
+          curl --fail --location --retry 3 "$TEMPLATE_URL" --output "$TEMPLATE_ARCHIVE"
+          unzip -q "$TEMPLATE_ARCHIVE" -d "$TEMPLATE_EXTRACT"
+          DEBUG_TEMPLATE="$(find "$TEMPLATE_EXTRACT" -type f -name android_debug.apk -print -quit)"
+          RELEASE_TEMPLATE="$(find "$TEMPLATE_EXTRACT" -type f -name android_release.apk -print -quit)"
+          test -n "$DEBUG_TEMPLATE"
+          test -n "$RELEASE_TEMPLATE"
+          cp -a "$(dirname "$DEBUG_TEMPLATE")/." "$TEMPLATE_DEST/"
+          test -s "$TEMPLATE_DEST/android_debug.apk"
+          test -s "$TEMPLATE_DEST/android_release.apk"
+          echo "Installed Godot $TEMPLATE_VERSION Android export templates:"
+          ls -lh "$TEMPLATE_DEST/android_debug.apk" "$TEMPLATE_DEST/android_release.apk"
+
       - name: Validate project import
         shell: bash
         run: |
@@ -73,6 +95,8 @@ jobs:
           test -d "$ANDROID_HOME/platforms"
           test -d "$ANDROID_HOME/build-tools"
           test -f "$HOME/.android/debug.keystore"
+          test -s "$HOME/.local/share/godot/export_templates/4.3.stable/android_debug.apk"
+          test -s "$HOME/.local/share/godot/export_templates/4.3.stable/android_release.apk"
           grep -F 'export/android/android_sdk_path' "$HOME/.config/godot/editor_settings-4.tres"
           grep -F 'export/android/java_sdk_path' "$HOME/.config/godot/editor_settings-4.tres"
           "$ANDROID_HOME/platform-tools/adb" start-server
