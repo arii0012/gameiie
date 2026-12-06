@@ -33,6 +33,7 @@ func _build() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	UI_THEME.apply(root)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	var help := Button.new()
 	help.text = "?"
@@ -102,9 +103,6 @@ func _build() -> void:
 	buttons.add_child(next_button)
 	column.add_child(buttons)
 
-func _add_help_button() -> void:
-	# The question-mark control remains available after the first-run guide.
-	pass
 
 func open_tutorial() -> void:
 	step = 0
