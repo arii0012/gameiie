@@ -22,6 +22,9 @@ var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	rng.randomize()
+	var inventory := CanvasLayer.new()
+	inventory.set_script(preload("res://scripts/inventory_ui.gd"))
+	add_child(inventory)
 	_make_city()
 	_spawn_shards()
 
