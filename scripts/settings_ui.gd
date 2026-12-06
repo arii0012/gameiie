@@ -61,6 +61,16 @@ func _apply_all() -> void:
 	_apply_volume("Master", float(config.get_value("audio", "master", 0.85)))
 	_apply_volume("Music", float(config.get_value("audio", "music", 0.65)))
 	_apply_volume("SFX", float(config.get_value("audio", "sfx", 0.8)))
+	if is_instance_valid(root_control):
+		var hud_scale := float(config.get_value("interface", "hud_scale", 1.0))
+		root_control.pivot_offset = get_viewport().get_visible_rect().size * 0.5
+		root_control.scale = Vector2.ONE * hud_scale
+	var game := get_parent()
+	if is_instance_valid(game):
+		game.set("visual_quality", quality)
+		game.set("atmospheric_particles", bool(config.get_value("display", "particles", true)))
+		game.set("screen_shake_enabled", bool(config.get_value("display", "screen_shake", true)))
+		game.set("joystick_on_right", str(config.get_value("controls", "handedness", "Left")) == "Right")
 
 func _apply_volume(bus_name: String, value: float) -> void:
 	var idx := AudioServer.get_bus_index(bus_name)
