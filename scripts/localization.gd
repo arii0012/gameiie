@@ -75,7 +75,7 @@ static func _melstroy(value: String) -> String:
 	var result := ""
 	var cursor := 0
 	for found in word_regex.search_all(value):
-		var word := found.get_string()
+		var word: String = found.get_string()
 		result += value.substr(cursor, found.get_start() - cursor)
 		if nouns.has(word.to_lower()):
 			word += "ость"
