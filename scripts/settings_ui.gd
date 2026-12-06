@@ -224,7 +224,7 @@ func _add_language_option() -> void:
 	row.add_child(title)
 	var option := OptionButton.new()
 	option.custom_minimum_size = Vector2(160, 42)
-	var labels := ["Русский", "English", "中文", "Сиксевен", "Мелстройский"]
+	var labels := ["Русский", "English", "中文", "Сиксевен", "Мелстройность"]
 	var ids := ["ru", "en", "zh", "sixseven", "melstroy"]
 	for label in labels:
 		option.add_item(label)
@@ -296,7 +296,7 @@ func _add_option(caption: String, options: Array, section: String, key: String) 
 	var option := OptionButton.new()
 	option.custom_minimum_size = Vector2(160, 42)
 	for item in options:
-		option.add_item(str(item))
+		option.add_item(LOC.t(str(item)))
 	var current = config.get_value(section, key, options[0])
 	var selected_index := 0
 	if key == "fps":
@@ -321,7 +321,7 @@ func _add_toggle(caption: String, section: String, key: String) -> CheckButton:
 	var row := HBoxContainer.new()
 	page_body.add_child(row)
 	var title := Label.new()
-	title.text = caption
+	title.text = LOC.t(caption)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_color_override("font_color", Color("#c4e7e8"))
 	row.add_child(title)
