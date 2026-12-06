@@ -30,6 +30,9 @@ var touch_button_opacity := 0.8
 var hud_scale := 1.0
 
 func _ready() -> void:
+	var saved_settings := ConfigFile.new()
+	if saved_settings.load("user://afterlight_settings.cfg") == OK:
+		LOC.set_language(str(saved_settings.get_value("interface", "language", "ru")))
 	rng.randomize()
 	var inventory := CanvasLayer.new()
 	inventory.set_script(preload("res://scripts/inventory_ui.gd"))
