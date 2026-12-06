@@ -99,7 +99,7 @@ func _build() -> void:
 		var item: Dictionary = ITEMS[i]
 		var card := Button.new()
 		card.custom_minimum_size = Vector2(84, 76)
-		card.text = "◇\n" + str(item.name).split(" ")[0]
+		card.text = "◇\n" + LOC.t(str(item.name).split(" ")[0])
 		card.add_theme_font_size_override("font_size", 11)
 		_add_icon(card, "signal", Vector2(30, 8), Vector2(24, 24))
 		card.add_theme_color_override("font_color", item.color)
@@ -165,18 +165,18 @@ func _toggle() -> void:
 func _set_tab(tab: String) -> void:
 	active_tab = tab
 	if tab == "CRAFTING":
-		detail.text = "CRAFTING BENCH\n\nChoose a blueprint to preview its materials and output.\n\nFIELD PATCH\n2 BioGel + 1 Conductive Fiber\n\nPULSE CELL\n1 Flux Cell + 3 Conductive Fiber + 1 Signal Glass"
+		detail.text = LOC.t("CRAFTING BENCH\n\nChoose a blueprint to preview its materials and output.\n\nFIELD PATCH\n2 BioGel + 1 Conductive Fiber\n\nPULSE CELL\n1 Flux Cell + 3 Conductive Fiber + 1 Signal Glass")
 	elif tab == "SHOP":
-		detail.text = "BLACK MARKET\n\nRotating stock\nWeapon mods\nMedical supplies\nBlueprints"
+		detail.text = LOC.t("BLACK MARKET\n\nRotating stock\nWeapon mods\nMedical supplies\nBlueprints")
 	elif tab == "VENDOR":
-		detail.text = "IVO SATO  /  FIXER\n\nSell recovered components, trade district intel and unlock rare stock through reputation."
+		detail.text = LOC.t("IVO SATO  /  FIXER\n\nSell recovered components, trade district intel and unlock rare stock through reputation.")
 	else:
 		_select_item(selected)
 
 func _select_item(index: int) -> void:
 	selected = index
 	var item: Dictionary = ITEMS[index]
-	detail.text = str(item.name).to_upper() + "\n" + str(item.rarity) + "  /  " + str(item.type) + "\n\n" + str(item.effect) + "\n\nVALUE: 240 CR\nSTACK: 01"
+	detail.text = LOC.t(str(item.name).to_upper()) + "\n" + LOC.t(str(item.rarity)) + "  /  " + LOC.t(str(item.type)) + "\n\n" + LOC.t(str(item.effect)) + "\n\n" + LOC.t("VALUE: 240 CR") + "\n" + LOC.t("STACK: 01")
 
 func _style_button(button: Button, active: bool) -> void:
 	button.add_theme_color_override("font_color", Color("#c8fff7") if active else Color("#78aab4"))
