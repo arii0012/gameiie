@@ -16,6 +16,8 @@ var fps_option: OptionButton
 var quality_option: OptionButton
 var hud_slider: HSlider
 var handed_option: OptionButton
+var touch_size_slider: HSlider
+var touch_opacity_slider: HSlider
 var shake_toggle: CheckButton
 var particles_toggle: CheckButton
 var remap_label: Label
@@ -71,6 +73,8 @@ func _apply_all() -> void:
 		game.set("atmospheric_particles", bool(config.get_value("display", "particles", true)))
 		game.set("screen_shake_enabled", bool(config.get_value("display", "screen_shake", true)))
 		game.set("joystick_on_right", str(config.get_value("controls", "handedness", "Left")) == "Right")
+		game.set("touch_button_scale", float(config.get_value("controls", "button_scale", 1.0)))
+		game.set("touch_button_opacity", float(config.get_value("controls", "button_opacity", 0.8)))
 
 func _apply_volume(bus_name: String, value: float) -> void:
 	var idx := AudioServer.get_bus_index(bus_name)
@@ -186,7 +190,9 @@ func _show_page(page: String) -> void:
 		"CONTROLS":
 			_add_heading("TOUCH CONTROLS")
 			handed_option = _add_option("Movement stick side", ["Left", "Right"], "controls", "handedness")
-			_add_note("The chosen layout is saved for the gameplay HUD. A full drag-to-reposition editor will be added with the combat HUD.")
+			touch_size_slider = _add_slider("Touch button size", "controls", "button_scale", 0.8, 1.3, 0.05)
+			touch_opacity_slider = _add_slider("Touch button opacity", "controls", "button_opacity", 0.4, 1.0, 0.05)
+			_add_note("Button size and opacity update the on-screen controls immediately. The movement stick can be placed on either side.")
 			remap_label = Label.new()
 			remap_label.text = "DESKTOP TEST KEYS"
 			remap_label.add_theme_color_override("font_color", Color("#77b7bf"))
