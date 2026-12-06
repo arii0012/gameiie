@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## Brief welcome greeting shown once each time the game is launched.
 const ICON_SCRIPT = preload("res://scripts/vector_icon.gd")
+const LOC = preload("res://scripts/localization.gd")
 var card: Panel
 var visible_for := 3.8
 
@@ -34,13 +35,13 @@ func _build() -> void:
 	emblem.size = Vector2(42, 42)
 	card.add_child(emblem)
 	var title := Label.new()
-	title.text = "ПРИВЕТСТВУЕМ ВАС!"
+	title.text = LOC.t("ПРИВЕТСТВУЕМ ВАС!")
 	title.position = Vector2(78, 20)
 	title.add_theme_font_size_override("font_size", 17)
 	title.add_theme_color_override("font_color", Color("#cafff8"))
 	card.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "Хорошей игры!"
+	subtitle.text = LOC.t("Хорошей игры!")
 	subtitle.position = Vector2(78, 55)
 	subtitle.add_theme_font_size_override("font_size", 23)
 	subtitle.add_theme_color_override("font_color", Color("#70e9dc"))
