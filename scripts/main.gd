@@ -24,10 +24,10 @@ func _ready() -> void:
 	rng.randomize()
 	_make_city()
 	_spawn_shards()
-	set_process(true)
-	set_process_input(true)
 
 func _make_city() -> void:
+	buildings.clear()
+	stars.clear()
 	for i in range(34):
 		var w := rng.randf_range(42.0, 112.0)
 		var h := rng.randf_range(34.0, 92.0)
@@ -102,17 +102,21 @@ func _input(event: InputEvent) -> void:
 			move_input = Vector2.ZERO
 	elif event is InputEventScreenDrag and joystick_active:
 		_update_joystick(_to_world(event.position))
-	elif event is InputEventMouseButton and event.pressed:
-		var p := _to_world(event.position)
-		if won:
-			_restart()
-		elif p.x < WORLD_SIZE.x * 0.48 and p.y > WORLD_SIZE.y * 0.48:
-			joystick_active = true
-			joystick_origin = p
-			joystick_pos = p
-			_update_joystick(p)
+	elif event is InputEventMouseButton:
+		if event.pressed:
+			var p := _to_world(event.position)
+			if won:
+				_restart()
+			elif p.x < WORLD_SIZE.x * 0.48 and p.y > WORLD_SIZE.y * 0.48:
+				joystick_active = true
+				joystick_origin = p
+				joystick_pos = p
+				_update_joystick(p)
+			else:
+				_dash()
 		else:
-			_dash()
+			joystick_active = false
+			move_input = Vector2.ZERO
 	elif event is InputEventMouseMotion and joystick_active and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		_update_joystick(_to_world(event.position))
 
@@ -145,6 +149,8 @@ func _restart() -> void:
 	won = false
 	elapsed = 0.0
 	dash_cooldown = 0.0
+	move_input = Vector2.ZERO
+	joystick_active = false
 	_make_city()
 	_spawn_shards()
 
@@ -167,7 +173,7 @@ func _draw_city() -> void:
 		draw_line(Vector2(0, i), Vector2(960, i), Color(0.13, 0.23, 0.34, 0.12), 1.0)
 	draw_rect(Rect2(0, 250, 960, 44), Color("#101d30"))
 	draw_rect(Rect2(0, 270, 960, 3), Color(0.12, 0.68, 0.76, 0.18))
-	for i in range(90):
+	for i in range(stars.size()):
 		var p: Vector2 = stars[i]
 		var twinkle := 0.25 + 0.25 * sin(elapsed * 1.4 + i)
 		draw_circle(p, 1.0 + fmod(float(i), 2.0), Color(0.45, 0.72, 0.92, twinkle))
