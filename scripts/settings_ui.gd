@@ -18,6 +18,7 @@ var hud_slider: HSlider
 var handed_option: OptionButton
 var touch_size_slider: HSlider
 var touch_opacity_slider: HSlider
+var hud_scale_slider: HSlider
 var shake_toggle: CheckButton
 var particles_toggle: CheckButton
 var remap_label: Label
@@ -63,10 +64,9 @@ func _apply_all() -> void:
 	_apply_volume("Master", float(config.get_value("audio", "master", 0.85)))
 	_apply_volume("Music", float(config.get_value("audio", "music", 0.65)))
 	_apply_volume("SFX", float(config.get_value("audio", "sfx", 0.8)))
-	if is_instance_valid(root_control):
-		var hud_scale := float(config.get_value("interface", "hud_scale", 1.0))
-		root_control.pivot_offset = get_viewport().get_visible_rect().size * 0.5
-		root_control.scale = Vector2.ONE * hud_scale
+	var hud_scale := float(config.get_value("interface", "hud_scale", 1.0))
+		if is_instance_valid(get_parent()):
+			get_parent().set("hud_scale", hud_scale)
 	var game := get_parent()
 	if is_instance_valid(game):
 		game.set("visual_quality", quality)
@@ -184,7 +184,7 @@ func _show_page(page: String) -> void:
 			particles_toggle = _add_toggle("Atmospheric particles", "display", "particles")
 		"INTERFACE":
 			_add_heading("HUD & READABILITY")
-			hud_slider = _add_slider("Interface scale", "interface", "hud_scale", 0.8, 1.3, 0.05)
+			hud_scale_slider = _add_slider("Interface scale", "interface", "hud_scale", 0.8, 1.3, 0.05)
 			_add_note("HUD scale is saved here. Individual panels can opt into this scale as their layouts are connected.")
 			_add_note("Recommended touch target: 48 dp or larger.")
 		"CONTROLS":
@@ -289,6 +289,7 @@ func _add_toggle(caption: String, section: String, key: String) -> CheckButton:
 	toggle.toggled.connect(func(value: bool):
 		config.set_value(section, key, value)
 		_save_settings()
+		_apply_all()
 	)
 	row.add_child(toggle)
 	return toggle
