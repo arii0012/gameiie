@@ -29,6 +29,7 @@ var screen_shake_enabled := true
 var touch_button_scale := 1.0
 var touch_button_opacity := 0.8
 var hud_scale := 1.0
+var tutorial_open := false
 
 func _ready() -> void:
 	var saved_settings := ConfigFile.new()
@@ -44,6 +45,9 @@ func _ready() -> void:
 	var welcome := CanvasLayer.new()
 	welcome.set_script(preload("res://scripts/welcome_ui.gd"))
 	add_child(welcome)
+	var tutorial := CanvasLayer.new()
+	tutorial.set_script(preload("res://scripts/tutorial_ui.gd"))
+	add_child(tutorial)
 	_make_city()
 	_spawn_shards()
 
@@ -82,7 +86,7 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	dash_cooldown = maxf(0.0, dash_cooldown - delta)
 	pulse_time = maxf(0.0, pulse_time - delta)
-	if not won:
+	if not won and not tutorial_open:
 		var direction := move_input
 		if Input.is_action_pressed("ui_left"):
 			direction.x -= 1.0
