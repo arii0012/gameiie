@@ -34,7 +34,7 @@ func _build() -> void:
 	emblem.size = Vector2(42, 42)
 	card.add_child(emblem)
 	var title := Label.new()
-	title.text = "ПРИВЕТСТВУЕМ В AFTERLIGHT"
+	title.text = "ПРИВЕТСТВУЕМ ВАС!"
 	title.position = Vector2(78, 20)
 	title.add_theme_font_size_override("font_size", 17)
 	title.add_theme_color_override("font_color", Color("#cafff8"))
