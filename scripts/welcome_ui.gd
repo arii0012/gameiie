@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Brief welcome greeting shown once each time the game is launched.
 const ICON_SCRIPT = preload("res://scripts/vector_icon.gd")
 const LOC = preload("res://scripts/localization.gd")
+const UI_THEME = preload("res://scripts/ui_theme.gd")
 var card: Panel
 var visible_for := 3.8
 
@@ -13,6 +14,7 @@ func _ready() -> void:
 func _build() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	UI_THEME.apply(root)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	card = Panel.new()

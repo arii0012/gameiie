@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Touch-friendly inventory, crafting, shop and vendor panel.
 const ICON_SCRIPT = preload("res://scripts/vector_icon.gd")
 const LOC = preload("res://scripts/localization.gd")
+const UI_THEME = preload("res://scripts/ui_theme.gd")
 const ITEMS := [
  {"name":"MK-II Data-Stream Module","type":"Neural / Power","rarity":"EPIC","effect":"+15% processing speed\nUnlocks Level 3 hacking","color":Color("#46e9dc")},
  {"name":"Flux Cell","type":"Power Cell","rarity":"RARE","effect":"Restores 40 energy\nUsed in weapon crafting","color":Color("#49b9ff")},
@@ -25,6 +26,7 @@ func _ready() -> void:
 func _build() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	UI_THEME.apply(root)
 	add_child(root)
 	var open_button := Button.new()
 	open_button.text = LOC.t("INVENTORY")

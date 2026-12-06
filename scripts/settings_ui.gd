@@ -4,6 +4,7 @@ const SAVE_PATH := "user://afterlight_settings.cfg"
 const ACCENT := Color("#53e2d2")
 const ICON_SCRIPT = preload("res://scripts/vector_icon.gd")
 const LOC = preload("res://scripts/localization.gd")
+const UI_THEME = preload("res://scripts/ui_theme.gd")
 var config := ConfigFile.new()
 var panel: Panel
 var root_control: Control
@@ -92,6 +93,7 @@ func _apply_volume(bus_name: String, value: float) -> void:
 func _build() -> void:
 	root_control = Control.new()
 	root_control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	UI_THEME.apply(root_control)
 	add_child(root_control)
 
 	var open_button := Button.new()
