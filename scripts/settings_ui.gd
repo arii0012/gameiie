@@ -65,10 +65,9 @@ func _apply_all() -> void:
 	_apply_volume("Music", float(config.get_value("audio", "music", 0.65)))
 	_apply_volume("SFX", float(config.get_value("audio", "sfx", 0.8)))
 	var hud_scale := float(config.get_value("interface", "hud_scale", 1.0))
-		if is_instance_valid(get_parent()):
-			get_parent().set("hud_scale", hud_scale)
 	var game := get_parent()
 	if is_instance_valid(game):
+		game.set("hud_scale", hud_scale)
 		game.set("visual_quality", quality)
 		game.set("atmospheric_particles", bool(config.get_value("display", "particles", true)))
 		game.set("screen_shake_enabled", bool(config.get_value("display", "screen_shake", true)))
