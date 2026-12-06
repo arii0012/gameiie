@@ -43,7 +43,7 @@ func _draw() -> void:
 		"interface":
 			for i in range(3):
 				draw_line(center + Vector2(-8, -6 + i * 6), center + Vector2(8, -6 + i * 6), c, w)
-				draw_circle(center.x + [-3, 4, -1][i], center.y - 6 + i * 6, 1.8, c)
+				draw_circle(Vector2(center.x + [-3, 4, -1][i], center.y - 6 + i * 6), 1.8, c)
 		"controls":
 			draw_circle(center, 8.0, c, false, w)
 			draw_line(center + Vector2(-4,0), center + Vector2(4,0), c, w)
