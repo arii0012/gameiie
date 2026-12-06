@@ -152,7 +152,7 @@ func _build() -> void:
 		b.custom_minimum_size.y = 46
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_style_button(b, page == active_page)
-		var page_icon := {"AUDIO":"audio", "DISPLAY":"display", "INTERFACE":"interface", "CONTROLS":"controls"}[page]
+		var page_icon: String = str({"AUDIO":"audio", "DISPLAY":"display", "INTERFACE":"interface", "CONTROLS":"controls"}[page])
 		_add_icon(b, page_icon, Vector2(10, 11), Vector2(24, 24))
 		b.pressed.connect(_show_page.bind(page))
 		nav.add_child(b)
