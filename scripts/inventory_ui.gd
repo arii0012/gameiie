@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## Touch-friendly inventory, crafting, shop and vendor panel.
+const ICON_SCRIPT = preload("res://scripts/vector_icon.gd")
 const ITEMS := [
  {"name":"MK-II Data-Stream Module","type":"Neural / Power","rarity":"EPIC","effect":"+15% processing speed\nUnlocks Level 3 hacking","color":Color("#46e9dc")},
  {"name":"Flux Cell","type":"Power Cell","rarity":"RARE","effect":"Restores 40 energy\nUsed in weapon crafting","color":Color("#49b9ff")},
@@ -25,10 +26,11 @@ func _build() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 	var open_button := Button.new()
-	open_button.text = "▦  INVENTORY"
+	open_button.text = "INVENTORY"
 	open_button.position = Vector2(18, 14)
 	open_button.size = Vector2(170, 48)
 	_style_button(open_button, true)
+	_add_icon(open_button, "inventory", Vector2(10, 12), Vector2(24, 24))
 	open_button.pressed.connect(_toggle)
 	root.add_child(open_button)
 
@@ -56,9 +58,10 @@ func _build() -> void:
 	heading.add_theme_color_override("font_color", Color("#b9fff5"))
 	header.add_child(heading)
 	var close := Button.new()
-	close.text = "✕"
+	close.text = ""
 	close.custom_minimum_size = Vector2(48, 42)
 	_style_button(close, false)
+	_add_icon(close, "close", Vector2(12, 9), Vector2(24, 24))
 	close.pressed.connect(_toggle)
 	header.add_child(close)
 
@@ -97,6 +100,7 @@ func _build() -> void:
 		card.custom_minimum_size = Vector2(84, 76)
 		card.text = "◇\n" + str(item.name).split(" ")[0]
 		card.add_theme_font_size_override("font_size", 11)
+		_add_icon(card, "signal", Vector2(30, 8), Vector2(24, 24))
 		card.add_theme_color_override("font_color", item.color)
 		card.add_theme_stylebox_override("normal", _item_style(item.color, false))
 		card.add_theme_stylebox_override("hover", _item_style(item.color, true))
@@ -118,6 +122,12 @@ func _build() -> void:
 	avatar.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	avatar.add_theme_color_override("font_color", Color("#6ff8e9"))
 	portrait.add_child(avatar)
+	var operative_icon := Control.new()
+	operative_icon.set_script(ICON_SCRIPT)
+	operative_icon.set("icon_name", "operative")
+	operative_icon.position = Vector2(96, 8)
+	operative_icon.size = Vector2(28, 28)
+	portrait.add_child(operative_icon)
 	detail = Label.new()
 	detail.text = ""
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -192,3 +202,11 @@ func _item_style(accent: Color, active: bool) -> StyleBoxFlat:
 	s.set_border_width_all(2 if active else 1)
 	s.set_corner_radius_all(8)
 	return s
+
+func _add_icon(parent: Control, name: String, at: Vector2, dimensions: Vector2) -> void:
+	var icon := Control.new()
+	icon.set_script(ICON_SCRIPT)
+	icon.set("icon_name", name)
+	icon.position = at
+	icon.size = dimensions
+	parent.add_child(icon)
