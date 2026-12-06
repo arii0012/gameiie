@@ -18,6 +18,10 @@ var detail: Label
 var selected := 0
 var active_tab := "INVENTORY"
 var inventory_open := false
+var item_cards: Array[Button] = []
+var tab_buttons: Dictionary = {}
+var equipped_index := -1
+var action_status: Label
 
 func _ready() -> void:
 	layer = 20
@@ -78,6 +82,7 @@ func _build() -> void:
 		_style_button(b, tab == active_tab)
 		b.pressed.connect(_set_tab.bind(tab))
 		tabs.add_child(b)
+		tab_buttons[tab] = b
 
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -97,6 +102,7 @@ func _build() -> void:
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	grid_panel.add_child(grid)
+	item_cards.clear()
 	for i in range(ITEMS.size()):
 		var item: Dictionary = ITEMS[i]
 		var card := Button.new()
@@ -109,6 +115,7 @@ func _build() -> void:
 		card.add_theme_stylebox_override("hover", _item_style(item.color, true))
 		card.pressed.connect(_select_item.bind(i))
 		grid.add_child(card)
+		item_cards.append(card)
 
 	var info := VBoxContainer.new()
 	info.custom_minimum_size.x = 220
@@ -141,7 +148,13 @@ func _build() -> void:
 	equip.text = LOC.t("EQUIP / USE")
 	equip.custom_minimum_size.y = 44
 	_style_button(equip, true)
+	equip.pressed.connect(_equip_selected)
 	info.add_child(equip)
+	action_status = Label.new()
+	action_status.text = LOC.t("Choose an item to inspect it.")
+	action_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	action_status.add_theme_color_override("font_color", Color("#79b5b8"))
+	info.add_child(action_status)
 	_select_item(0)
 
 	var footer := Label.new()
@@ -166,6 +179,8 @@ func _toggle() -> void:
 
 func _set_tab(tab: String) -> void:
 	active_tab = tab
+	for key in tab_buttons:
+		_style_button(tab_buttons[key], key == tab)
 	if tab == "CRAFTING":
 		detail.text = LOC.t("CRAFTING BENCH\n\nChoose a blueprint to preview its materials and output.\n\nFIELD PATCH\n2 BioGel + 1 Conductive Fiber\n\nPULSE CELL\n1 Flux Cell + 3 Conductive Fiber + 1 Signal Glass")
 	elif tab == "SHOP":
@@ -174,11 +189,25 @@ func _set_tab(tab: String) -> void:
 		detail.text = LOC.t("IVO SATO  /  FIXER\n\nSell recovered components, trade district intel and unlock rare stock through reputation.")
 	else:
 		_select_item(selected)
+		return
+	action_status.text = LOC.t("Preview only — transactions will be enabled with the campaign economy.")
 
 func _select_item(index: int) -> void:
-	selected = index
-	var item: Dictionary = ITEMS[index]
+	selected = clampi(index, 0, ITEMS.size() - 1)
+	var item: Dictionary = ITEMS[selected]
+	for i in range(item_cards.size()):
+		var card_item: Dictionary = ITEMS[i]
+		item_cards[i].add_theme_stylebox_override("normal", _item_style(card_item.color, i == selected))
 	detail.text = LOC.t(str(item.name).to_upper()) + "\n" + LOC.t(str(item.rarity)) + "  /  " + LOC.t(str(item.type)) + "\n\n" + LOC.t(str(item.effect)) + "\n\n" + LOC.t("VALUE: 240 CR") + "\n" + LOC.t("STACK: 01")
+	if action_status:
+		action_status.text = LOC.t("ACTIVE LOADOUT") if equipped_index == selected else LOC.t("Select EQUIP / USE to set this as your active loadout.")
+
+func _equip_selected() -> void:
+	if active_tab != "INVENTORY":
+		action_status.text = LOC.t("This section is a preview in the current prototype.")
+		return
+	equipped_index = selected
+	action_status.text = LOC.t("ACTIVE LOADOUT") + ": " + LOC.t(str(ITEMS[selected].name))
 
 func _style_button(button: Button, active: bool) -> void:
 	button.add_theme_color_override("font_color", Color("#c8fff7") if active else Color("#78aab4"))
