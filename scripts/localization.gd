@@ -11,6 +11,52 @@ static func _sixseven(value: String) -> String:
 	return regex.sub(value, "67", true)
 
 static func _melstroy(value: String) -> String:
+	# Translate remaining inventory labels before applying the meme spelling.
+	var terms := {
+		"DASH": "РЫВОК",
+		"PULSE": "ИМПУЛЬС",
+		"BATTERY SAVER": "ЭКОНОМИЯ ЗАРЯДА",
+		"BALANCED": "СБАЛАНСИРОВАННЫЙ",
+		"HIGH": "ВЫСОКОЕ",
+		"ULTRA": "УЛЬТРА",
+		"30 FPS": "30 КАДРОВ В СЕКУНДУ",
+		"60 FPS": "60 КАДРОВ В СЕКУНДУ",
+		"90 FPS": "90 КАДРОВ В СЕКУНДУ",
+		"120 FPS": "120 КАДРОВ В СЕКУНДУ",
+		"UNLIMITED": "БЕЗ ОГРАНИЧЕНИЯ",
+		"MK-II DATA-STREAM MODULE": "МОДУЛЬ ПОТОКА ДАННЫХ MK-II",
+		"FLUX CELL": "ЭНЕРГОЯЧЕЙКА ФЛЮКС",
+		"GHOST LINK": "ПРИЗРАЧНЫЙ КАНАЛ",
+		"BIOGEL INJECTOR": "ИНЖЕКТОР БИОГЕЛЯ",
+		"SIGNAL GLASS": "СИГНАЛЬНОЕ СТЕКЛО",
+		"PULSE PISTOL": "ИМПУЛЬСНЫЙ ПИСТОЛЕТ",
+		"REINFORCED PLATE": "УСИЛЕННАЯ ПЛАСТИНА",
+		"QUANTUM LATTICE": "КВАНТОВАЯ РЕШЕТКА",
+		"EPIC": "ЭПИЧЕСКИЙ",
+		"RARE": "РЕДКИЙ",
+		"COMMON": "ОБЫЧНЫЙ",
+		"UNCOMMON": "НЕОБЫЧНЫЙ",
+		"LEGENDARY": "ЛЕГЕНДАРНЫЙ",
+		"NEURAL / POWER": "НЕЙРОННЫЙ / ЭНЕРГИЯ",
+		"POWER CELL": "ЭНЕРГОЯЧЕЙКА",
+		"NEURAL IMPLANT": "НЕЙРОИМПЛАНТ",
+		"CONSUMABLE": "РАСХОДНИК",
+		"CRAFTING MATERIAL": "МАТЕРИАЛ ДЛЯ КРАФТА",
+		"SIDEARM": "ЛИЧНОЕ СНАРЯЖЕНИЕ",
+		"ARMOR MOD": "МОДИФИКАЦИЯ БРОНИ",
+		"ADVANCED MATERIAL": "ПРОДВИНУТЫЙ МАТЕРИАЛ",
+		"+15% PROCESSING SPEED\nUNLOCKS LEVEL 3 HACKING": "+15% К СКОРОСТИ ОБРАБОТКИ\nОТКРЫВАЕТ ВЗЛОМ ТРЕТЬЕГО УРОВНЯ",
+		"RESTORES 40 ENERGY\nUSED IN WEAPON CRAFTING": "ВОССТАНАВЛИВАЕТ 40 ЭНЕРГИИ\nИСПОЛЬЗУЕТСЯ В СОЗДАНИИ СНАРЯЖЕНИЯ",
+		"+12% SCAN RANGE\n+8% HACK SPEED": "+12% К РАДИУСУ СКАНИРОВАНИЯ\n+8% К СКОРОСТИ ВЗЛОМА",
+		"RESTORES HEALTH\nQUICK-USE ITEM": "ВОССТАНАВЛИВАЕТ ЗДОРОВЬЕ\nБЫСТРОЕ ПРИМЕНЕНИЕ",
+		"NEURAL-GRADE COMPONENT\nUSED AT A NEURAL BENCH": "НЕЙРОННЫЙ КОМПОНЕНТ\nИСПОЛЬЗУЕТСЯ НА НЕЙРОСТАНЦИИ",
+		"DAMAGE: 42\nACCURACY: 86\nFIRE RATE: 5.2": "УРОН: 42\nТОЧНОСТЬ: 86\nСКОРОСТРЕЛЬНОСТЬ: 5.2",
+		"+18 ARMOR\nTORSO SLOT": "+18 К БРОНЕ\nСЛОТ ТОРСА",
+		"EXTREMELY RARE\nENDGAME CRAFTING": "КРАЙНЕ РЕДКИЙ МАТЕРИАЛ\nКРАФТ ФИНАЛЬНОГО ЭТАПА",
+		"VALUE: 240 CR": "ЦЕНА: 240 КР",
+		"STACK: 01": "КОЛИЧЕСТВО: 01"
+	}
+	value = str(terms.get(value, value))
 	# Apply the meme spelling rules to Russian words while preserving spacing,
 	# punctuation and line breaks.
 	var nouns := [
