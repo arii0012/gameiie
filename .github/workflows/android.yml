@@ -57,8 +57,11 @@ jobs:
           export/android/debug_keystore_pass = "android"
           EOF
 
+      - name: Validate Android export configuration
+        run: godot --headless --verbose --editor --path . --quit
+
       - name: Export Android APK
-        run: godot --headless --path . --export-debug "Android" build/AFTERLIGHT-Android.apk
+        run: godot --headless --verbose --path . --export-debug "Android" build/AFTERLIGHT-Android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
