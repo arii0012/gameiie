@@ -25,6 +25,7 @@ var atmospheric_particles := true
 var screen_shake_enabled := true
 var touch_button_scale := 1.0
 var touch_button_opacity := 0.8
+var hud_scale := 1.0
 
 func _ready() -> void:
 	rng.randomize()
@@ -180,6 +181,8 @@ func _draw() -> void:
 	_draw_city()
 	_draw_shards()
 	_draw_player()
+	var hud_offset := Vector2(480.0, 270.0) * (1.0 - hud_scale)
+	draw_set_transform(shake + hud_offset, 0.0, Vector2(sx * hud_scale, sy * hud_scale))
 	_draw_hud()
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
