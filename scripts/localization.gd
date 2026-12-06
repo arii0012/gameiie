@@ -152,7 +152,7 @@ static func t(key: String) -> String:
 	}
 	var translated := key
 	if packs.has(key):
-		var index := {"en": 0, "zh": 1, "ru": 2}.get(language, 2)
+		var index: int = int({"en": 0, "zh": 1, "ru": 2}.get(language, 2))
 		translated = packs[key][index]
 	if language == "sixseven":
 		return _sixseven(translated)
