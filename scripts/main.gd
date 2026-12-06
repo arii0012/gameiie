@@ -19,12 +19,19 @@ var won := false
 var buildings: Array[Rect2] = []
 var stars: Array[Vector2] = []
 var rng := RandomNumberGenerator.new()
+var joystick_on_right := false
+var visual_quality := "Balanced"
+var atmospheric_particles := true
+var screen_shake_enabled := true
 
 func _ready() -> void:
 	rng.randomize()
 	var inventory := CanvasLayer.new()
 	inventory.set_script(preload("res://scripts/inventory_ui.gd"))
 	add_child(inventory)
+	var settings := CanvasLayer.new()
+	settings.set_script(preload("res://scripts/settings_ui.gd"))
+	add_child(settings)
 	_make_city()
 	_spawn_shards()
 
@@ -93,7 +100,7 @@ func _input(event: InputEvent) -> void:
 		if event.pressed:
 			if won:
 				_restart()
-			elif p.x < WORLD_SIZE.x * 0.48 and p.y > WORLD_SIZE.y * 0.48:
+			elif _is_joystick_zone(p):
 				joystick_active = true
 				joystick_origin = p
 				joystick_pos = p
@@ -110,7 +117,7 @@ func _input(event: InputEvent) -> void:
 			var p := _to_world(event.position)
 			if won:
 				_restart()
-			elif p.x < WORLD_SIZE.x * 0.48 and p.y > WORLD_SIZE.y * 0.48:
+			elif _is_joystick_zone(p):
 				joystick_active = true
 				joystick_origin = p
 				joystick_pos = p
@@ -122,6 +129,9 @@ func _input(event: InputEvent) -> void:
 			move_input = Vector2.ZERO
 	elif event is InputEventMouseMotion and joystick_active and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		_update_joystick(_to_world(event.position))
+
+func _is_joystick_zone(p: Vector2) -> bool:
+	return p.x > WORLD_SIZE.x * 0.52 and p.y > WORLD_SIZE.y * 0.48 if joystick_on_right else p.x < WORLD_SIZE.x * 0.48 and p.y > WORLD_SIZE.y * 0.48
 
 func _to_world(p: Vector2) -> Vector2:
 	var size := get_viewport_rect().size
@@ -161,7 +171,10 @@ func _draw() -> void:
 	var size := get_viewport_rect().size
 	var sx := size.x / WORLD_SIZE.x
 	var sy := size.y / WORLD_SIZE.y
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(sx, sy))
+	var shake := Vector2.ZERO
+	if screen_shake_enabled and pulse_time > 0.18:
+		shake = Vector2(sin(elapsed * 75.0), cos(elapsed * 61.0)) * 1.8
+	draw_set_transform(shake, 0.0, Vector2(sx, sy))
 	_draw_city()
 	_draw_shards()
 	_draw_player()
@@ -176,8 +189,10 @@ func _draw_city() -> void:
 		draw_line(Vector2(0, i), Vector2(960, i), Color(0.13, 0.23, 0.34, 0.12), 1.0)
 	draw_rect(Rect2(0, 250, 960, 44), Color("#101d30"))
 	draw_rect(Rect2(0, 270, 960, 3), Color(0.12, 0.68, 0.76, 0.18))
-	for i in range(stars.size()):
-		var p: Vector2 = stars[i]
+	var star_limit := 20 if visual_quality == "Battery Saver" else 45 if visual_quality == "Balanced" else stars.size()
+	if atmospheric_particles:
+		for i in range(mini(stars.size(), star_limit)):
+			var p: Vector2 = stars[i]
 		var twinkle := 0.25 + 0.25 * sin(elapsed * 1.4 + i)
 		draw_circle(p, 1.0 + fmod(float(i), 2.0), Color(0.45, 0.72, 0.92, twinkle))
 	for i in range(buildings.size()):
@@ -225,7 +240,9 @@ func _draw_hud() -> void:
 		draw_string(ThemeDB.fallback_font, Vector2(0, 326), "TAP TO EXPLORE AGAIN", HORIZONTAL_ALIGNMENT_CENTER, 960, 10, Color("#e0fff9"))
 
 func _draw_controls() -> void:
-	var base := joystick_origin if joystick_active else Vector2(112, 432)
+	var stick_x := 848.0 if joystick_on_right else 112.0
+	var dash_x := 112.0 if joystick_on_right else 850.0
+	var base := joystick_origin if joystick_active else Vector2(stick_x, 432)
 	draw_circle(base, JOYSTICK_RADIUS + 12, Color(0.25, 0.75, 0.78, 0.07))
 	draw_circle(base, JOYSTICK_RADIUS, Color(0.35, 0.72, 0.76, 0.10))
 	draw_arc(base, JOYSTICK_RADIUS, 0, TAU, 48, Color(0.55, 0.91, 0.9, 0.28), 1.5)
@@ -233,7 +250,7 @@ func _draw_controls() -> void:
 	draw_circle(knob, 24, Color(0.55, 0.92, 0.88, 0.18))
 	draw_circle(knob, 8, Color("#9ffff2"))
 	var dash_color := Color("#53e2d2") if dash_cooldown <= 0.0 else Color("#38515b")
-	draw_circle(Vector2(850, 430), 42, Color(0.25, 0.8, 0.77, 0.10))
-	draw_arc(Vector2(850, 430), 42, 0, TAU, 48, Color(0.6, 0.95, 0.9, 0.35), 2.0)
-	draw_string(ThemeDB.fallback_font, Vector2(850, 435), "DASH", HORIZONTAL_ALIGNMENT_CENTER, -1, 11, dash_color)
-	draw_string(ThemeDB.fallback_font, Vector2(850, 490), "PULSE", HORIZONTAL_ALIGNMENT_CENTER, -1, 8, Color("#7196a4"))
+	draw_circle(Vector2(dash_x, 430), 42, Color(0.25, 0.8, 0.77, 0.10))
+	draw_arc(Vector2(dash_x, 430), 42, 0, TAU, 48, Color(0.6, 0.95, 0.9, 0.35), 2.0)
+	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 435), "DASH", HORIZONTAL_ALIGNMENT_CENTER, -1, 11, dash_color)
+	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 490), "PULSE", HORIZONTAL_ALIGNMENT_CENTER, -1, 8, Color("#7196a4"))
