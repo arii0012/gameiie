@@ -11,37 +11,35 @@ static func _sixseven(value: String) -> String:
 	return regex.sub(value, "67", true)
 
 static func _melstroy(value: String) -> String:
-	# Common noun forms used by the current UI. The suffix follows the
-	# community meme convention; inflected and unknown words stay unchanged.
+	# Apply the meme spelling rules to Russian words while preserving spacing,
+	# punctuation and line breaks.
 	var nouns := [
 		"настройки", "звук", "микшер", "громкость", "музыки", "эффекты",
 		"графика", "производительность", "качество", "изображения",
-		"ограничение", "тряска", "экрана", "частицы", "интерфейс",
-		"читаемость", "масштаб", "управление", "сторона", "джойстика",
-		"размер", "кнопок", "прозрачность", "язык", "изменения",
-		"профиль", "сектор", "район", "фрагменты", "сигнала", "город",
-		"инвентарь", "крафт", "магазин", "торговец", "снаряжение",
-		"детали", "нейрооперативник", "оперативник", "игры", "игра"
+		"ограничение", "частоты", "кадров", "тряска", "экрана", "частицы",
+		"интерфейс", "читаемость", "масштаб", "управление", "сторона",
+		"джойстика", "размер", "кнопок", "прозрачность", "язык",
+		"изменения", "профиль", "сектор", "район", "фрагменты", "сигнала",
+		"город", "инвентарь", "крафт", "магазин", "торговец", "снаряжение",
+		"детали", "компоненты", "нейрооперативник", "оперативника",
+		"игры", "игра", "громкость", "частота"
 	]
-	var words := value.split(" ", false)
-	for i in range(words.size()):
-		var raw := words[i]
-		var prefix := ""
-		var suffix := ""
-		while raw.length() > 0 and not raw[0].to_lower().is_valid_identifier():
-			prefix += raw[0]
-			raw = raw.substr(1)
-		while raw.length() > 0 and not raw[-1].to_lower().is_valid_identifier():
-			suffix = raw[-1] + suffix
-			raw = raw.substr(0, raw.length() - 1)
-		var lower := raw.to_lower()
-		if nouns.has(lower):
-			raw += "ость"
-		raw = raw.replace("Я", "Ч").replace("я", "ч")
-		raw = raw.replace("Г", "Н").replace("г", "н")
-		raw = raw.replace("Й", "Ч").replace("й", "ч")
-		words[i] = prefix + raw + suffix
-	return " ".join(words)
+	var word_regex := RegEx.new()
+	word_regex.compile("[\\p{L}\\p{N}]+")
+	var result := ""
+	var cursor := 0
+	for found in word_regex.search_all(value):
+		var word := found.get_string()
+		result += value.substr(cursor, found.get_start() - cursor)
+		if nouns.has(word.to_lower()):
+			word += "ость"
+		word = word.replace("Я", "Ч").replace("я", "ч")
+		word = word.replace("Г", "Н").replace("г", "н")
+		word = word.replace("Й", "Ч").replace("й", "ч")
+		result += word
+		cursor = found.get_end()
+	result += value.substr(cursor)
+	return result
 
 static func t(key: String) -> String:
 	var packs := {
