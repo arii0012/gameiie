@@ -1,5 +1,7 @@
 extends Node2D
 
+const LOC = preload("res://scripts/localization.gd")
+
 const WORLD_SIZE := Vector2(960.0, 540.0)
 const TARGET_SHARDS := 6
 const PLAYER_SPEED := 245.0
@@ -238,17 +240,17 @@ func _draw_player() -> void:
 
 func _draw_hud() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(28, 29), "A F T E R L I G H T", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#c5f8f2"))
-	draw_string(ThemeDB.fallback_font, Vector2(28, 48), "SECTOR 07  /  THE SILENT DISTRICT", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#638b9e"))
-	draw_string(ThemeDB.fallback_font, Vector2(790, 29), "SIGNAL FRAGMENTS", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#83aebc"))
+	draw_string(ThemeDB.fallback_font, Vector2(28, 48), LOC.t("SECTOR 07  /  THE SILENT DISTRICT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#638b9e"))
+	draw_string(ThemeDB.fallback_font, Vector2(790, 29), LOC.t("SIGNAL FRAGMENTS"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#83aebc"))
 	draw_string(ThemeDB.fallback_font, Vector2(790, 49), "%02d / %02d" % [collected, TARGET_SHARDS], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#c5fff5"))
 	draw_rect(Rect2(790, 54, 140, 2), Color("#203d4b"))
 	draw_rect(Rect2(790, 54, 140.0 * collected / TARGET_SHARDS, 2), Color("#51e4d3"))
 	_draw_controls()
 	if won:
 		draw_rect(Rect2(0, 0, 960, 540), Color(0.01, 0.03, 0.07, 0.82))
-		draw_string(ThemeDB.fallback_font, Vector2(0, 242), "SIGNAL RESTORED", HORIZONTAL_ALIGNMENT_CENTER, 960, 30, Color("#bafff4"))
-		draw_string(ThemeDB.fallback_font, Vector2(0, 278), "THE CITY REMEMBERS YOU", HORIZONTAL_ALIGNMENT_CENTER, 960, 12, Color("#81aeb8"))
-		draw_string(ThemeDB.fallback_font, Vector2(0, 326), "TAP TO EXPLORE AGAIN", HORIZONTAL_ALIGNMENT_CENTER, 960, 10, Color("#e0fff9"))
+		draw_string(ThemeDB.fallback_font, Vector2(0, 242), LOC.t("SIGNAL RESTORED"), HORIZONTAL_ALIGNMENT_CENTER, 960, 30, Color("#bafff4"))
+		draw_string(ThemeDB.fallback_font, Vector2(0, 278), LOC.t("THE CITY REMEMBERS YOU"), HORIZONTAL_ALIGNMENT_CENTER, 960, 12, Color("#81aeb8"))
+		draw_string(ThemeDB.fallback_font, Vector2(0, 326), LOC.t("TAP TO EXPLORE AGAIN"), HORIZONTAL_ALIGNMENT_CENTER, 960, 10, Color("#e0fff9"))
 
 func _draw_controls() -> void:
 	var stick_x := 848.0 if joystick_on_right else 112.0
