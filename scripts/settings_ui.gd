@@ -151,6 +151,7 @@ func _build() -> void:
 	page_body.add_theme_constant_override("separation", 12)
 	scroll.add_child(page_body)
 	_show_page(active_page)
+	_apply_all()
 
 	var footer := Label.new()
 	footer.text = "Changes save automatically  •  AFTERLIGHT DEVICE PROFILE"
