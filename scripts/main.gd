@@ -245,7 +245,7 @@ func _draw_hud() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(28, 29), LOC.t("A F T E R L I G H T"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#c5f8f2"))
 	draw_string(ThemeDB.fallback_font, Vector2(28, 48), LOC.t("SECTOR 07  /  THE SILENT DISTRICT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#638b9e"))
 	draw_string(ThemeDB.fallback_font, Vector2(790, 29), LOC.t("SIGNAL FRAGMENTS"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#83aebc"))
-	draw_string(ThemeDB.fallback_font, Vector2(790, 49), "%02d / %02d" % [collected, TARGET_SHARDS], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#c5fff5"))
+	draw_string(ThemeDB.fallback_font, Vector2(790, 49), LOC.t("%02d / %02d" % [collected, TARGET_SHARDS]), HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#c5fff5"))
 	draw_rect(Rect2(790, 54, 140, 2), Color("#203d4b"))
 	draw_rect(Rect2(790, 54, 140.0 * collected / TARGET_SHARDS, 2), Color("#51e4d3"))
 	_draw_controls()
