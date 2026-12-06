@@ -138,7 +138,18 @@ func _build() -> void:
 
 func _toggle() -> void:
 	inventory_open = not inventory_open
-	panel.visible = inventory_open
+	if inventory_open:
+		panel.visible = true
+		panel.modulate.a = 0.0
+		panel.scale = Vector2(0.975, 0.975)
+		panel.pivot_offset = panel.size * 0.5
+		var tween := create_tween().set_parallel(true)
+		tween.tween_property(panel, "modulate:a", 1.0, 0.18)
+		tween.tween_property(panel, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		var tween := create_tween()
+		tween.tween_property(panel, "modulate:a", 0.0, 0.14)
+		tween.tween_callback(func(): panel.visible = false)
 
 func _set_tab(tab: String) -> void:
 	active_tab = tab
