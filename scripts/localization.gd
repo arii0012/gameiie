@@ -125,7 +125,30 @@ static func t(key: String) -> String:
 		"AFTERLIGHT  /  OPERATIVE LOADOUT": ["AFTERLIGHT  /  OPERATIVE LOADOUT", "AFTERLIGHT  /  特工装备", "AFTERLIGHT  /  СНАРЯЖЕНИЕ ОПЕРАТИВНИКА"],
 		"EQUIPMENT & COMPONENTS     •     08 / 48": ["EQUIPMENT & COMPONENTS     •     08 / 48", "装备与组件     •     08 / 48", "СНАРЯЖЕНИЕ И КОМПОНЕНТЫ     •     08 / 48"],
 		"NEURAL OPERATIVE": ["NEURAL OPERATIVE", "神经特工", "НЕЙРООПЕРАТИВНИК"],
-		"EQUIP / USE": ["EQUIP / USE", "装备 / 使用", "ЭКИПИРОВАТЬ / ИСПОЛЬЗОВАТЬ"]
+		"EQUIP / USE": ["EQUIP / USE", "装备 / 使用", "ЭКИПИРОВАТЬ / ИСПОЛЬЗОВАТЬ"],
+		"DESKTOP TEST KEYS": ["DESKTOP TEST KEYS", "桌面测试按键", "КЛАВИШИ ДЛЯ ПК"],
+		"Battery Saver": ["Battery Saver", "省电模式", "Экономия заряда"],
+		"Balanced": ["Balanced", "均衡", "Сбалансированный"],
+		"High": ["High", "高", "Высокое"],
+		"Ultra": ["Ultra", "极高", "Ультра"],
+		"30 FPS": ["30 FPS", "30 FPS", "30 кадров/с"],
+		"60 FPS": ["60 FPS", "60 FPS", "60 кадров/с"],
+		"90 FPS": ["90 FPS", "90 FPS", "90 кадров/с"],
+		"120 FPS": ["120 FPS", "120 FPS", "120 кадров/с"],
+		"Unlimited": ["Unlimited", "无限制", "Без ограничения"],
+		"Left": ["Left", "左侧", "Слева"],
+		"Right": ["Right", "右侧", "Справа"],
+		"Music and SFX have separate mixer buses. Master volume controls the full game.": ["Music and SFX have separate mixer buses. Master volume controls the full game.", "音乐和音效使用独立混音通道。主音量控制整个游戏。", "Музыка и эффекты имеют отдельные каналы. Общая громкость управляет всей игрой."],
+		"Higher frame-rate limits increase power use and heat. The device may still render below the selected limit.": ["Higher frame-rate limits increase power use and heat. The device may still render below the selected limit.", "更高的帧率上限会增加耗电和发热。设备实际帧率可能低于所选上限。", "Высокий лимит FPS увеличивает расход заряда и нагрев. Фактическая частота может быть ниже выбранной."],
+		"HUD scale is saved here. Individual panels can opt into this scale as their layouts are connected.": ["HUD scale is saved here. Individual panels can opt into this scale as their layouts are connected.", "HUD 缩放比例会保存在此处。各面板接入布局后可使用此比例。", "Масштаб HUD сохраняется здесь. Отдельные панели смогут использовать его после подключения."],
+		"Recommended touch target: 48 dp or larger.": ["Recommended touch target: 48 dp or larger.", "建议触控区域不小于 48 dp。", "Рекомендуемая область нажатия — от 48 dp."],
+		"Button size and opacity update the on-screen controls immediately. The movement stick can be placed on either side.": ["Button size and opacity update the on-screen controls immediately. The movement stick can be placed on either side.", "按钮大小和透明度会立即应用。移动摇杆可以放在屏幕任意一侧。", "Размер и прозрачность кнопок применяются сразу. Джойстик можно разместить с любой стороны."],
+		"CRAFTING BENCH\n\nChoose a blueprint to preview its materials and output.\n\nFIELD PATCH\n2 BioGel + 1 Conductive Fiber\n\nPULSE CELL\n1 Flux Cell + 3 Conductive Fiber + 1 Signal Glass": ["CRAFTING BENCH\n\nChoose a blueprint to preview its materials and output.\n\nFIELD PATCH\n2 BioGel + 1 Conductive Fiber\n\nPULSE CELL\n1 Flux Cell + 3 Conductive Fiber + 1 Signal Glass", "制作台\n\n选择蓝图以预览材料和产物。\n\n战地修补包\n2 生物凝胶 + 1 导电纤维\n\n脉冲电池\n1 通量电池 + 3 导电纤维 + 1 信号玻璃", "СТАНЦИЯ КРАФТА\n\nВыберите чертёж, чтобы посмотреть материалы и результат.\n\nПОЛЕВОЙ НАБОР\n2 биогеля + 1 проводящее волокно\n\nИМПУЛЬСНАЯ ЯЧЕЙКА\n1 энергоячейка + 3 проводящих волокна + 1 сигнальное стекло"],
+		"BLACK MARKET\n\nRotating stock\nWeapon mods\nMedical supplies\nBlueprints": ["BLACK MARKET\n\nRotating stock\nWeapon mods\nMedical supplies\nBlueprints", "黑市\n\n轮换商品\n武器改装\n医疗用品\n蓝图", "ЧЁРНЫЙ РЫНОК\n\nМеняющийся ассортимент\nМодификации снаряжения\nМедицинские наборы\nЧертежи"],
+		"IVO SATO  /  FIXER\n\nSell recovered components, trade district intel and unlock rare stock through reputation.": ["IVO SATO  /  FIXER\n\nSell recovered components, trade district intel and unlock rare stock through reputation.", "伊沃·佐藤 / 中间人\n\n出售回收组件、交易区域情报，并通过声望解锁稀有商品。", "ИВО САТО / ПОСРЕДНИК\n\nПродавайте найденные компоненты, обменивайте сведения о районах и открывайте редкие товары за репутацию."],
+		"LV 18     HP 450 / 450     EN 210 / 210     TECH 42     CREDITS  12,480": ["LV 18     HP 450 / 450     EN 210 / 210     TECH 42     CREDITS  12,480", "等级 18     生命 450 / 450     能量 210 / 210     技术 42     货币 12,480", "УР. 18     HP 450 / 450     ЭН 210 / 210     ТЕХ 42     КРЕДИТЫ 12 480"],
+		"DASH": ["DASH", "冲刺", "РЫВОК"],
+		"PULSE": ["PULSE", "脉冲", "ИМПУЛЬС"]
 	}
 	var translated := key
 	if packs.has(key):
