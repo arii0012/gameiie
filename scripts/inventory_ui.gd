@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## Touch-friendly inventory, crafting, shop and vendor panel.
 const ICON_SCRIPT = preload("res://scripts/vector_icon.gd")
+const LOC = preload("res://scripts/localization.gd")
 const ITEMS := [
  {"name":"MK-II Data-Stream Module","type":"Neural / Power","rarity":"EPIC","effect":"+15% processing speed\nUnlocks Level 3 hacking","color":Color("#46e9dc")},
  {"name":"Flux Cell","type":"Power Cell","rarity":"RARE","effect":"Restores 40 energy\nUsed in weapon crafting","color":Color("#49b9ff")},
@@ -26,7 +27,7 @@ func _build() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 	var open_button := Button.new()
-	open_button.text = "INVENTORY"
+	open_button.text = LOC.t("INVENTORY")
 	open_button.position = Vector2(18, 14)
 	open_button.size = Vector2(170, 48)
 	_style_button(open_button, true)
@@ -52,7 +53,7 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	layout.add_child(header)
 	var heading := Label.new()
-	heading.text = "AFTERLIGHT  /  OPERATIVE LOADOUT"
+	heading.text = LOC.t("AFTERLIGHT  /  OPERATIVE LOADOUT")
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_theme_font_size_override("font_size", 20)
 	heading.add_theme_color_override("font_color", Color("#b9fff5"))
@@ -69,7 +70,7 @@ func _build() -> void:
 	layout.add_child(tabs)
 	for tab in ["INVENTORY", "CRAFTING", "SHOP", "VENDOR"]:
 		var b := Button.new()
-		b.text = tab
+		b.text = LOC.t(tab)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.y = 42
 		_style_button(b, tab == active_tab)
@@ -85,7 +86,7 @@ func _build() -> void:
 	grid_panel.size_flags_stretch_ratio = 1.65
 	body.add_child(grid_panel)
 	var caption := Label.new()
-	caption.text = "EQUIPMENT & COMPONENTS     •     08 / 48"
+	caption.text = LOC.t("EQUIPMENT & COMPONENTS     •     08 / 48")
 	caption.add_theme_color_override("font_color", Color("#6eabb6"))
 	grid_panel.add_child(caption)
 	var grid := GridContainer.new()
@@ -116,7 +117,7 @@ func _build() -> void:
 	portrait.add_theme_stylebox_override("panel", _panel_style())
 	info.add_child(portrait)
 	var avatar := Label.new()
-	avatar.text = "◉\nNEURAL OPERATIVE"
+	avatar.text = "◉\n" + LOC.t("NEURAL OPERATIVE")
 	avatar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	avatar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	avatar.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -135,7 +136,7 @@ func _build() -> void:
 	detail.add_theme_color_override("font_color", Color("#c7e9e9"))
 	info.add_child(detail)
 	var equip := Button.new()
-	equip.text = "EQUIP / USE"
+	equip.text = LOC.t("EQUIP / USE")
 	equip.custom_minimum_size.y = 44
 	_style_button(equip, true)
 	info.add_child(equip)
