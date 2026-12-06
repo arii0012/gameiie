@@ -143,7 +143,7 @@ func _build() -> void:
 	_select_item(0)
 
 	var footer := Label.new()
-	footer.text = "LV 18     HP 450 / 450     EN 210 / 210     TECH 42     CREDITS  12,480"
+	footer.text = LOC.t("LV 18     HP 450 / 450     EN 210 / 210     TECH 42     CREDITS  12,480")
 	footer.add_theme_color_override("font_color", Color("#5fe6d9"))
 	layout.add_child(footer)
 
