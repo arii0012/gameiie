@@ -54,7 +54,7 @@ func _build() -> void:
 func _show_intro() -> void:
 	var intro := create_tween()
 	intro.tween_property(card, "modulate:a", 1.0, 0.35)
-	intro.parallel().tween_property(card, "position:y", 0.0, 0.45).from(-12.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	intro.parallel().tween_property(card, "position:y", 76.0, 0.45).from(60.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await get_tree().create_timer(visible_for).timeout
 	if not is_instance_valid(card):
 		return
