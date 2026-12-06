@@ -207,6 +207,9 @@ func _draw_city() -> void:
 					draw_rect(Rect2(wx, wy, 4, 5), Color(0.15, 0.67, 0.75, 0.55))
 	draw_rect(Rect2(0, 0, 960, 62), Color(0.015, 0.025, 0.05, 0.92))
 	draw_line(Vector2(0, 62), Vector2(960, 62), Color(0.2, 0.72, 0.82, 0.25), 1.0)
+	if atmospheric_particles and visual_quality != "Battery Saver":
+		var scan_y := fmod(elapsed * 38.0, WORLD_SIZE.y)
+		draw_line(Vector2(0, scan_y), Vector2(WORLD_SIZE.x, scan_y), Color(0.15, 0.82, 0.82, 0.055), 2.0)
 
 func _draw_shards() -> void:
 	for i in range(shards.size()):
@@ -251,6 +254,6 @@ func _draw_controls() -> void:
 	draw_circle(knob, 8, Color("#9ffff2"))
 	var dash_color := Color("#53e2d2") if dash_cooldown <= 0.0 else Color("#38515b")
 	draw_circle(Vector2(dash_x, 430), 42, Color(0.25, 0.8, 0.77, 0.10))
-	draw_arc(Vector2(dash_x, 430), 42, 0, TAU, 48, Color(0.6, 0.95, 0.9, 0.35), 2.0)
+	draw_arc(Vector2(dash_x, 430), 42, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - dash_cooldown / 1.15), 48, Color(0.6, 0.95, 0.9, 0.55), 3.0)
 	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 435), "DASH", HORIZONTAL_ALIGNMENT_CENTER, -1, 11, dash_color)
 	draw_string(ThemeDB.fallback_font, Vector2(dash_x, 490), "PULSE", HORIZONTAL_ALIGNMENT_CENTER, -1, 8, Color("#7196a4"))
