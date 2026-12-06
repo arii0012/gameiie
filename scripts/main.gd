@@ -226,7 +226,7 @@ func _draw_player() -> void:
 	draw_circle(player, 13.0, Color(0.2, 0.9, 0.85, 0.18))
 	draw_circle(player, 8.0, Color("#c7fff8"))
 	draw_circle(player, 4.0, Color("#24cbbb"))
-	draw_line(player, player + Vector2(0, -24), player + Vector2(0, -14), Color("#b5fff7"), 2.0)
+	draw_line(player + Vector2(0, -24), player + Vector2(0, -14), Color("#b5fff7"), 2.0)
 
 func _draw_hud() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(28, 29), "A F T E R L I G H T", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#c5f8f2"))
