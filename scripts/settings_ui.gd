@@ -208,7 +208,7 @@ func _show_page(page: String) -> void:
 			touch_opacity_slider = _add_slider("Touch button opacity", "controls", "button_opacity", 0.4, 1.0, 0.05)
 			_add_note("Button size and opacity update the on-screen controls immediately. The movement stick can be placed on either side.")
 			remap_label = Label.new()
-			remap_label.text = "DESKTOP TEST KEYS"
+			remap_label.text = LOC.t("DESKTOP TEST KEYS")
 			remap_label.add_theme_color_override("font_color", Color("#77b7bf"))
 			page_body.add_child(remap_label)
 			for action in ["ui_up", "ui_down", "ui_left", "ui_right"]:
