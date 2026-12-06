@@ -35,6 +35,9 @@ func _ready() -> void:
 	var settings := CanvasLayer.new()
 	settings.set_script(preload("res://scripts/settings_ui.gd"))
 	add_child(settings)
+	var welcome := CanvasLayer.new()
+	welcome.set_script(preload("res://scripts/welcome_ui.gd"))
+	add_child(welcome)
 	_make_city()
 	_spawn_shards()
 
